@@ -282,7 +282,7 @@ export function detectPlatform(): string {
 
   switch (os) {
     case 'darwin':
-      return arch === 'arm64' ? 'macos-arm64' : 'macos-x64';
+      return 'macos-arm64';
     case 'linux':
       // process.arch uses different naming than uname -m
       return arch === 'arm64' ? 'linux-arm64' : 'linux-x64';

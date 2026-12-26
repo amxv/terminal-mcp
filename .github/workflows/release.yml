@@ -43,13 +43,11 @@ jobs:
         prerelease: ${{ steps.check_prerelease.outputs.is_prerelease }}
         files: |
           ./dist/terminal-mcp-macos-arm64.tar.gz
-          ./dist/terminal-mcp-macos-x64.tar.gz
           ./dist/terminal-mcp-linux-x64.tar.gz
           ./dist/terminal-mcp-linux-arm64.tar.gz
           ./dist/terminal-mcp-agent-linux-x64.tar.gz
           ./dist/terminal-mcp-agent-linux-arm64.tar.gz
           ./dist/terminal-mcp-agent-macos-arm64.tar.gz
-          ./dist/terminal-mcp-agent-macos-x64.tar.gz
         generate_release_notes: true
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

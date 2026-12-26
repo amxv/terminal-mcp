@@ -60,7 +60,6 @@ The `.github/workflows/release.yml` workflow:
 1. **Triggers**: On any tag push (e.g., `v1.0.0`)
 2. **Builds**: Compiles executables for all supported platforms:
    - macOS ARM64 (Apple Silicon)
-   - macOS x64 (Intel)
    - Linux x64
    - Linux ARM64
 3. **Creates Release**: Automatically creates a GitHub release

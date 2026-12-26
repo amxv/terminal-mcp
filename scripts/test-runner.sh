@@ -63,13 +63,8 @@ log_success "Build completed"
 
 # Determine the built binary paths
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    if [[ $(uname -m) == "arm64" ]]; then
-        BINARY_PATH="dist/terminal-mcp-macos-arm64"
-        AGENT_BINARY_PATH="dist/terminal-mcp-agent-macos-arm64"
-    else
-        BINARY_PATH="dist/terminal-mcp-macos-x64"
-        AGENT_BINARY_PATH="dist/terminal-mcp-agent-macos-x64"
-    fi
+    BINARY_PATH="dist/terminal-mcp-macos-arm64"
+    AGENT_BINARY_PATH="dist/terminal-mcp-agent-macos-arm64"
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     if [[ $(uname -m) == "aarch64" ]]; then
         BINARY_PATH="dist/terminal-mcp-linux-arm64"

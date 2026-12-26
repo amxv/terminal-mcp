@@ -9,7 +9,7 @@ Supports both local (via stdio) and remote (via streamable HTTP) MCP servers.
 ## Features
 
 - 🚀 **Zero Dependencies**: Standalone executable that doesn't require Node.js, Python, or any other runtime to be installed
-- 🌐 **Cross-Platform**: Works on Linux (x64 & ARM64) and macOS (Intel & Apple Silicon)
+- 🌐 **Cross-Platform**: Works on Linux (x64 & ARM64) and macOS (Apple silicon)
 - ⚡ **Fast Startup**: Launches in under 100ms
 - 🔧 **Supports mcp.json config**: Support for common configuration files from popular MCP clients (Cursor, Claude Code, etc.)
 - 🔐 **Authentication**: Support for custom headers and environment variables

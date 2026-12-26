@@ -18,7 +18,18 @@ case $OS in
     darwin)
         case $ARCH in
             arm64) PLATFORM="macos-arm64" ;;
-            x86_64) PLATFORM="macos-x64" ;;
+            x86_64)
+                # uname -m says x86_64 in a Rosetta terminal too, so ask for the chip itself.
+                if [ "$(PATH="$PATH:/usr/sbin" sysctl -n hw.optional.arm64 2>/dev/null)" != 1 ]; then
+                    if [ -e "$DEFAULT_INSTALL_DIR/$BINARY_NAME" ]; then
+                        echo "No newer version of $BINARY_NAME is available for Intel Macs. The installed copy is unchanged."
+                        exit 0
+                    fi
+                    echo "$BINARY_NAME needs a Mac with Apple silicon." >&2
+                    exit 1
+                fi
+                PLATFORM="macos-arm64"
+                ;;
             *) echo "Unsupported architecture: $ARCH"; exit 1 ;;
         esac
         ;;

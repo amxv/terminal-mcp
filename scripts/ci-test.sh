@@ -39,13 +39,8 @@ bun run build:agent-current >/dev/null 2>&1
 
 # Determine binary paths
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    if [[ $(uname -m) == "arm64" ]]; then
-        BINARY="dist/terminal-mcp-macos-arm64"
-        AGENT_BINARY="dist/terminal-mcp-agent-macos-arm64"
-    else
-        BINARY="dist/terminal-mcp-macos-x64"
-        AGENT_BINARY="dist/terminal-mcp-agent-macos-x64"
-    fi
+    BINARY="dist/terminal-mcp-macos-arm64"
+    AGENT_BINARY="dist/terminal-mcp-agent-macos-arm64"
 else
     if [[ $(uname -m) == "aarch64" ]]; then
         BINARY="dist/terminal-mcp-linux-arm64"

@@ -83,7 +83,16 @@ case $OS in
         PLATFORM="linux-$ARCH"
         ;;
     Darwin)
-        PLATFORM="macos-$ARCH"
+        # uname -m says x86_64 in a Rosetta terminal too, so ask for the chip itself.
+        if [[ "$ARCH" == x64 && "$(PATH="$PATH:/usr/sbin" sysctl -n hw.optional.arm64 2>/dev/null)" != 1 ]]; then
+            if [[ -e "$INSTALL_DIR/$BINARY_NAME" ]]; then
+                print_info "No newer version of $BINARY_NAME is available for Intel Macs. The installed copy is unchanged."
+                exit 0
+            fi
+            print_error "terminal-mcp needs a Mac with Apple silicon."
+            exit 1
+        fi
+        PLATFORM="macos-arm64"
         ;;
     *)
         print_error "Unsupported OS: $OS"

@@ -9,7 +9,6 @@ If you prefer to install terminal-mcp manually or the quick install script doesn
 ## Available Platforms
 
 - `terminal-mcp-macos-arm64.tar.gz` - macOS Apple Silicon
-- `terminal-mcp-macos-x64.tar.gz` - macOS Intel
 - `terminal-mcp-linux-x64.tar.gz` - Linux x64
 - `terminal-mcp-linux-arm64.tar.gz` - Linux ARM64
 
